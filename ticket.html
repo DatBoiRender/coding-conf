@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Ticket | Coding Conf 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <span>Coding Conf</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="ticket-section" aria-labelledby="ticket-title">
+      <h1 id="ticket-title">
+        Congrats, <span class="gradient-text" id="ticket-heading-name"></span>!
+        Your ticket is ready.
+      </h1>
+      <p class="lead">
+        We've emailed a copy to <strong id="ticket-email"></strong>.
+        See you on the day!
+      </p>
+
+      <article class="ticket" aria-label="Conference ticket">
+        <span class="ticket-serial" id="ticket-serial"></span>
+
+        <header class="ticket-head">
+          <img src="assets/logo.svg" alt="Coding Conf logo" width="40" height="40">
+          <div>
+            <h2>Coding Conf</h2>
+            <p>October 26, 2026 &bull; Papine, Kgn</p>
+          </div>
+        </header>
+
+        <div class="ticket-body">
+          <img class="ticket-avatar" id="ticket-avatar" src="" alt="" width="96" height="96">
+          <p class="ticket-name" id="ticket-name"></p>
+          <a class="ticket-github" id="ticket-github" href="#"
+             target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </article>
+
+      <a class="btn" href="index.html">Back to Home</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>  2026 Coding Conf. All rights reserved.</p>
+  </footer>
+
+  <script src="js/ticket.js"></script>
+</body>
+</html>
