@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Coding Conf 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <span>Coding Conf</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html" aria-current="page">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="form-section" aria-labelledby="form-title">
+      <h1 id="form-title">Secure Your <span class="gradient-text">Spot</span></h1>
+      <p class="lead">Fill in your details to generate your conference ticket.</p>
+
+      <form id="registration-form" class="glass-panel" novalidate>
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name"
+                 aria-describedby="fullName-error" required>
+          <p class="error" id="fullName-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 placeholder="user@domain.com" aria-describedby="email-error" required>
+          <p class="error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="github">GitHub Username</label>
+          <input type="text" id="github" name="github" placeholder="@yourhandle"
+                 aria-describedby="github-hint github-error" required>
+          <p class="hint" id="github-hint">Must start with @</p>
+          <p class="error" id="github-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="avatar">Avatar Upload</label>
+          <input type="file" id="avatar" name="avatar" accept="image/jpeg,image/png"
+                 aria-describedby="avatar-hint avatar-error" required>
+          <p class="hint" id="avatar-hint">JPEG or PNG, under 500KB</p>
+          <p class="error" id="avatar-error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn">Generate My Ticket</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>  2026 Coding Conf. All rights reserved.</p>
+  </footer>
+
+  <script src="js/validation.js"></script>
+</body>
+</html>
