@@ -1,0 +1,294 @@
+/* =========================================================
+   Coding Conf – Global Stylesheet
+   Sections: 1 Variables | 2 Base | 3 Layout | 4 Components
+             5 Form | 6 Ticket | 7 Accessibility | 8 Responsive
+   ========================================================= */
+
+/* ---------- 1. CUSTOM PROPERTIES ---------- */
+:root {
+  --color-primary: #7c3aed;     /* purple */
+  --color-secondary: #22d3ee;   /* cyan */
+  --color-accent: #f9a8d4;      /* pink tint */
+  --color-bg: #0f0720;          /* deep space purple */
+  --color-surface: rgba(255, 255, 255, 0.08);
+  --color-border: rgba(255, 255, 255, 0.3);
+  --color-text: #f5f0ff;
+  --color-muted: #c4b5e8;
+  --color-error: #ff8fa3;
+
+  --gradient-text: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-h1: clamp(2rem, 1.2rem + 4vw, 4rem);
+  --fs-h2: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+
+  --space: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --radius: 1rem;
+  --transition: 0.3s ease;
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.45), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.2), transparent 45%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+
+:is(h1, h2, h3) { line-height: 1.15; margin-block: 0 0.5em; }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+
+:where(ul) { margin: 0; padding: 0; list-style: none; }
+
+img { max-width: 100%; height: auto; }
+
+/* Gradient typography */
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+.lead { color: var(--color-muted); max-width: 60ch; }
+
+/* ---------- 3. LAYOUT ---------- */
+.site-header {
+  position: sticky;            /* stays visible while scrolling */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--space);
+  background: rgba(15, 7, 32, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.nav-list { display: flex; gap: 1.5rem; }
+
+:is(.site-header, .site-footer) a { color: var(--color-text); text-decoration: none; }
+
+/* Underline every nav link except the current page */
+.nav-list a:not([aria-current="page"]):hover { color: var(--color-accent); text-decoration: underline; }
+.nav-list a[aria-current="page"] { color: var(--color-secondary); font-weight: 700; }
+
+main {
+  flex: 1;
+  width: min(100% - 2 * var(--space), 72rem);
+  margin-inline: auto;
+  padding-block: calc(var(--space) * 2);
+}
+
+:is(.hero, .form-section, .ticket-section) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.site-footer {
+  text-align: center;
+  padding: var(--space);
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- 4. COMPONENTS ---------- */
+.meta-list { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+
+.meta-list li {
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space);
+  width: 100%;
+}
+
+.features { margin-top: calc(var(--space) * 2); }
+
+.card,
+.glass-panel {
+  padding: var(--space);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.card:hover { transform: translateY(-6px); border-color: var(--color-secondary); }
+
+/* Primary button: purple -> pink tint on hover */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+              transform var(--transition);
+}
+
+:is(.btn:hover, .btn:focus-visible) {
+  background-color: var(--color-accent);
+  color: var(--color-bg);       /* dark text keeps contrast on pink */
+  transform: translateY(-2px);
+}
+
+/* ---------- 5. FORM ---------- */
+.glass-panel { width: min(100%, 36rem); }
+
+.field { margin-bottom: 1.25rem; }
+
+label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+
+:is(input[type="text"], input[type="email"], input[type="file"]) {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.hint { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--color-muted); }
+
+.error { margin: 0.25rem 0 0; min-height: 1.2em; font-size: 0.9rem; color: var(--color-error); }
+
+/* Highlight an invalid field using :has() on its wrapper */
+.field:has(input[aria-invalid="true"]) label { color: var(--color-error); }
+input[aria-invalid="true"] { border-color: var(--color-error); }
+
+/* ---------- 6. TICKET (glassmorphism) ---------- */
+.ticket {
+  position: relative;           /* anchors the serial number */
+  width: min(100%, 28rem);
+  padding: calc(var(--space) * 1.25);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(124, 58, 237, 0.45);
+  overflow: hidden;
+}
+
+/* Decorative glow behind the ticket content */
+.ticket::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 16rem;
+  height: 16rem;
+  background: radial-gradient(circle, var(--color-secondary), transparent 70%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ticket-serial {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.ticket-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+.ticket-head :is(h2, p) { margin: 0; }
+.ticket-head p { font-size: 0.9rem; color: var(--color-muted); }
+
+/* Float avatar beside the text; clearfix below contains it */
+.ticket-avatar {
+  float: left;
+  width: 6rem;
+  height: 6rem;
+  margin-right: 1.25rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--color-secondary);
+}
+
+.ticket-body::after { content: ""; display: block; clear: both; }
+
+.ticket-name { margin: 0.5rem 0 0.25rem; font-size: 1.5rem; font-weight: 800; }
+
+.ticket-github { color: var(--color-secondary); word-break: break-all; }
+.ticket-github:hover { color: var(--color-accent); }
+
+/* ---------- 7. ACCESSIBILITY ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: 0.5rem;
+  z-index: 20;
+}
+.skip-link:focus { top: 1rem; }
+
+:is(a, button, input):focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- 8. RESPONSIVE ---------- */
+@media (max-width: 40rem) {
+  .site-header { justify-content: center; }
+  .ticket-avatar { float: none; display: block; margin: 0 auto 1rem; }
+  .ticket-body { text-align: center; }
+}
+
+@media (min-width: 90rem) {
+  main { width: min(100% - 2 * var(--space), 84rem); }
+}
